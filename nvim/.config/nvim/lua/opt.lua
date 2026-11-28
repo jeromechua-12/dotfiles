@@ -45,6 +45,9 @@ vim.opt.termguicolors = true
 vim.opt.textwidth = 100
 vim.opt.colorcolumn = "+1"
 
+-- scrolloff 
+vim.opt.scrolloff = 10
+
 -- disable comment continutation
 vim.api.nvim_create_autocmd("BufEnter", {
     callback = function()
@@ -52,5 +55,12 @@ vim.api.nvim_create_autocmd("BufEnter", {
     end
 })
 
--- scrolloff 
-vim.opt.scrolloff = 10
+
+-- lsp buffer
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        vim.keymap.set("n", "K", function()
+            vim.lsp.buf.hover({ border = "rounded" })
+        end, { buffer = args.buf, desc = "LSP hover (rounded)" })
+    end,
+})
